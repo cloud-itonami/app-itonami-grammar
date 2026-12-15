@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-grammar
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kotobagrammargate.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-grammar")
+  (:iri-base "https://itonami.cloud/ns/kotoba-grammar-gate#")
+
+  (class :kotoba-grammar-gate/GrammarRule
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/ruleId)
+    (:required [:kotoba-grammar-gate/ruleId :kotoba-grammar-gate/ruleName :kotoba-grammar-gate/ruleCategory :kotoba-grammar-gate/isAdmissible :kotoba-grammar-gate/lastModified :kotoba-grammar-gate/mutationId])
+    (:invariant "Every SourceToken must map to exactly one AdmissibleSurface rule; tokens outside the surface are rejected.")
+    (:meaning "Defines the boundary of the Kotoba safe-subset — only source constructs admitted by the guest grammar gate are valid."))
+
+  (class :kotoba-grammar-gate/SourceToken
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/tokenId)
+    (:required [:kotoba-grammar-gate/tokenId :kotoba-grammar-gate/tokenScope :kotoba-grammar-gate/tokenText :kotoba-grammar-gate/tokenStartOffset :kotoba-grammar-gate/tokenEndOffset :kotoba-grammar-gate/tokenLine :kotoba-grammar-gate/ruleId])
+    (:invariant "A GeneratedProjection is valid only if its checksum matches the grammar EDN at generation time; drift is a hard error.")
+    (:meaning "Ensures that generated projections (embedded CLJC, TextMate JSON, VS Code themes) are byte-identical to their source grammar EDN."))
+
+  (class :kotoba-grammar-gate/GeneratedProjection
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/projectionId)
+    (:required [:kotoba-grammar-gate/projectionId :kotoba-grammar-gate/projectionType :kotoba-grammar-gate/outputPath :kotoba-grammar-gate/generatorTool :kotoba-grammar-gate/isEditable :kotoba-grammar-gate/generatedAt :kotoba-grammar-gate/ruleId :kotoba-grammar-gate/floorId])
+    (:invariant "Every MutationTest must have expectedOutcome 'reject' or 'error'; a mutation that passes silently is a gate defect.")
+    (:meaning "Guarantees that the grammar gate is not vacuously true — mutations must cause observable test failures."))
+
+  (class :kotoba-grammar-gate/MutationTest
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/mutationId)
+    (:required [:kotoba-grammar-gate/mutationId :kotoba-grammar-gate/mutationDescription :kotoba-grammar-gate/targetRuleId :kotoba-grammar-gate/expectedOutcome :kotoba-grammar-gate/isVerified :kotoba-grammar-gate/verifiedAt])
+    (:invariant "A DependencyFloor is valid only if its pinnedSha is reachable and matches the artifact hash; unpinned transitive deps are forbidden.")
+    (:meaning "Enforces that all sibling repositories resolve the same dependency versions by explicit SHA pinning rather than relying on newest-sha-wins s"))
+
+  (class :kotoba-grammar-gate/EditorExtension
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/extensionId)
+    (:required [:kotoba-grammar-gate/extensionId :kotoba-grammar-gate/extensionName :kotoba-grammar-gate/extensionVersion :kotoba-grammar-gate/supportsDarkTheme :kotoba-grammar-gate/supportsLightTheme :kotoba-grammar-gate/lastPublished :kotoba-grammar-gate/projectionId])
+    (:invariant "No GeneratedProjection or EditorExtension may be owned by a repository that does not also own the source GrammarRule.")
+    (:meaning "Enforces ADR-2607266000 — each responsibility (grammar, highlight, projection, editor) has exactly one owning repository."))
+
+  (class :kotoba-grammar-gate/DependencyFloor
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-grammar-gate/DomainGovernedArtifact])
+    (:primary-key :kotoba-grammar-gate/floorId)
+    (:required [:kotoba-grammar-gate/floorId :kotoba-grammar-gate/groupId :kotoba-grammar-gate/artifactId :kotoba-grammar-gate/pinnedSha :kotoba-grammar-gate/isEnforced :kotoba-grammar-gate/pinnedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across sibling repositories."))
+
+  (relation :kotoba-grammar-gate/grammarRuleHasToken
+    (:from :kotoba-grammar-gate/GrammarRule)
+    (:to :kotoba-grammar-gate/SourceToken)
+    (:foreign-key :kotoba-grammar-gate/ruleId))
+
+  (relation :kotoba-grammar-gate/grammarRuleDrivesProjection
+    (:from :kotoba-grammar-gate/GrammarRule)
+    (:to :kotoba-grammar-gate/GeneratedProjection)
+    (:foreign-key :kotoba-grammar-gate/ruleId))
+
+  (relation :kotoba-grammar-gate/mutationTestTargetsRule
+    (:from :kotoba-grammar-gate/MutationTest)
+    (:to :kotoba-grammar-gate/GrammarRule)
+    (:foreign-key :kotoba-grammar-gate/mutationId))
+
+  (relation :kotoba-grammar-gate/generatedProjectionFeedsExtension
+    (:from :kotoba-grammar-gate/GeneratedProjection)
+    (:to :kotoba-grammar-gate/EditorExtension)
+    (:foreign-key :kotoba-grammar-gate/projectionId))
+
+  (relation :kotoba-grammar-gate/dependencyFloorConstrainsProjection
+    (:from :kotoba-grammar-gate/DependencyFloor)
+    (:to :kotoba-grammar-gate/GeneratedProjection)
+    (:foreign-key :kotoba-grammar-gate/floorId))
+
+  (action :kotoba-grammar-gate/promote-grammar-rule
+    (:target :kotoba-grammar-gate/GrammarRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate."))
+
+  (action :kotoba-grammar-gate/regenerate-projection
+    (:target :kotoba-grammar-gate/GeneratedProjection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers re-generation of a machine projection from the current grammar EDN catalog, updating the embedded CLJC, TextMate JSON, or VS Code theme."))
+
+  (action :kotoba-grammar-gate/verify-mutation
+    (:target :kotoba-grammar-gate/MutationTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted."))
+
+  (action :kotoba-grammar-gate/publish-extension
+    (:target :kotoba-grammar-gate/EditorExtension)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes the VS Code extension with the latest generated syntax and theme artifacts."))
+
+  (action :kotoba-grammar-gate/pin-dependency-floor
+    (:target :kotoba-grammar-gate/DependencyFloor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establishes or updates an explicit minimum version pin for a transitive dependency to prevent silent version drift."))
+
+)

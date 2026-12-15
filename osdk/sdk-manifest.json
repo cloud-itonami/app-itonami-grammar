@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-grammar-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGrammar",
+  "ontologySha256": "3caef90f231b74c57f43675d2d50cd95d9f64415b35d797a83b3d3fab93aefe7",
+  "ontologyMetadataSha256": "566b6d0abaeae4b73bf359a222e148755c67d852991912bf7923ad4686c9cd55",
+  "sdkTreeSha256": "25027c0d7b697b5bb332ed09170c558f32f4aa23cd3a6353d34f3fed44806091",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8315c59b6de1e86a1a4764585d908fe926b87d2943bd1cd7fe108626aa7ddd85"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5039a3ac956ccc613da1a88b5da37de90eba9e82ba27e2863f39c3ea7d7b5f49"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f79c1dd862b5d0a29e9c1bd3c4cfe988aec80487d6973e54dd3053e8769f5989"
+    },
+    {
+      "path": "sdk/ontology/actions/pinDependencyFloor.ts",
+      "sha256": "3f7ed227527de54716e9744814a633a0d6c664e927808aeca5865f723bc8605f"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteGrammarRule.ts",
+      "sha256": "46520dfa0ef62588540eeeae70aaf8c6a86cdc264d5f2673ccfabd40b32fab95"
+    },
+    {
+      "path": "sdk/ontology/actions/publishExtension.ts",
+      "sha256": "dc07e6715ef099019f960b8fdec79ae2333eb479e31bceb5839cc0b0b921a564"
+    },
+    {
+      "path": "sdk/ontology/actions/regenerateProjection.ts",
+      "sha256": "83a0bb2b87c7c0f5066b1465975534b53e30aabf0c5703cc23f6124d777d310c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyMutation.ts",
+      "sha256": "68f56df4233042b2178448141ac080f953462606870cba9f201c37e2c386d426"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d3f5ba9d91fce4bc4001461220c3e1fb921ce030fc8f7f6138536ab340fdfd00"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "19d6ab7309d2321c9b53f8f23840b888ec5cd91bcaa2d92d70968ab2b0aabb71"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyFloor.ts",
+      "sha256": "d08ade5a10993cda893c1c241c8ad57d1af3ec93dd0370aa5f5fe8c17e6c5a54"
+    },
+    {
+      "path": "sdk/ontology/objects/EditorExtension.ts",
+      "sha256": "e6591f9d10488ff0b4c6b8ef128cbdb257dbe52141b274a3ec5b9f96399211b7"
+    },
+    {
+      "path": "sdk/ontology/objects/GeneratedProjection.ts",
+      "sha256": "7754e6b317bff593920e1a180ba5d87e33ec778d009013e8ebd44351f5cb8c32"
+    },
+    {
+      "path": "sdk/ontology/objects/GrammarRule.ts",
+      "sha256": "d87fab5f522b0b9ec4a382dea2c2ca55633b41c7c9b836908e67457215f37bb7"
+    },
+    {
+      "path": "sdk/ontology/objects/MutationTest.ts",
+      "sha256": "e15ae8bc72e54570b092c7c0f34ae97a276d115b5f5fddaa253580bbfba89bf6"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceToken.ts",
+      "sha256": "f03b5e2243cb46f2b49a6ebed8d0dda4df5bfb48579489ce83063364d64552ff"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
