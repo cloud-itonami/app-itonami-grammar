@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteGrammarRule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace promoteGrammarRule {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -38,35 +50,41 @@ export namespace promoteGrammarRule {
     isAdmissible: {
       displayName: 'IsAdmissible';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    lastMutatedAt: {
+      displayName: 'LastMutatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    mutationId: {
-      displayName: 'MutationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    ruleCategory: {
-      displayName: 'RuleCategory';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    ruleId: {
-      displayName: 'RuleId';
+    ruleBody: {
+      displayName: 'RuleBody';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
     ruleName: {
       displayName: 'RuleName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    tier: {
+      displayName: 'Tier';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace promoteGrammarRule {
   };
 
   /**
-   * Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.
+   * Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAdmissible: ActionParam.PrimitiveType<'boolean'>;
+    readonly isAdmissible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastMutatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly mutationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleId: ActionParam.PrimitiveType<'string'>;
+    readonly ruleBody: ActionParam.PrimitiveType<'string'>;
 
     readonly ruleName: ActionParam.PrimitiveType<'string'>;
+
+    readonly tier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace promoteGrammarRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.
+     * Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteGrammarRule.Params,
@@ -132,29 +156,32 @@ export namespace promoteGrammarRule {
 }
 
 /**
- * Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.
+ * Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAdmissible
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} [mutationId]
- * @param {ActionParam.PrimitiveType<"string">} ruleCategory
- * @param {ActionParam.PrimitiveType<"string">} ruleId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAdmissible]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastMutatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} ruleBody
  * @param {ActionParam.PrimitiveType<"string">} ruleName
+ * @param {ActionParam.PrimitiveType<"string">} tier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteGrammarRule extends ActionDefinition<promoteGrammarRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteGrammarRule';
-    description: 'Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.';
+    description: 'Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.';
     displayName: 'Promote Grammar Rule';
     modifiedEntities: {
       GrammarRule: {

@@ -17,16 +17,18 @@ import type {
 
 export namespace SourceToken {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'columnOffset'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ruleId'
-    | 'tokenEndOffset'
-    | 'tokenId'
-    | 'tokenLine'
-    | 'tokenScope'
-    | 'tokenStartOffset'
+    | 'isKeyword'
+    | 'lineNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scopeName'
     | 'tokenText'
     | 'updatedAt'
     | 'validationDigest';
@@ -36,6 +38,18 @@ export namespace SourceToken {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ColumnOffset'
+     */
+    readonly columnOffset: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +65,12 @@ export namespace SourceToken {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,39 +83,33 @@ export namespace SourceToken {
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'IsKeyword'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly isKeyword: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenEndOffset'
+     *   display name: 'LineNumber'
      */
-    readonly tokenEndOffset: $PropType['integer'] | undefined;
+    readonly lineNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tokenId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenLine'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tokenLine: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenScope'
+     *   display name: 'ScopeName'
      */
-    readonly tokenScope: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TokenStartOffset'
-     */
-    readonly tokenStartOffset: $PropType['integer'] | undefined;
+    readonly scopeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface SourceToken extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SourceToken';
-  primaryKeyApiName: 'tokenId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SourceToken.ObjectSet;
     props: SourceToken.Props;
     linksType: SourceToken.Links;
     strictProps: SourceToken.StrictProps;
-    requiredProps: 'tokenId';
+    requiredProps: 'entityId';
     apiName: 'SourceToken';
-    description: 'A token produced by the portable source tokenizer (kotoba.grammar.highlight) representing a lexical unit of Kotoba source.';
+    description: 'A lexical token produced by the portable source tokenizer, representing a single syntactic unit in Kotoba source.';
     displayName: 'Source Token';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface SourceToken extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       grammarRule: $ObjectMetadata.Link<GrammarRule, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tokenId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ColumnOffset'
+       */
+      columnOffset: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +206,12 @@ export interface SourceToken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,39 +224,33 @@ export interface SourceToken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'IsKeyword'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      isKeyword: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenEndOffset'
+       *   display name: 'LineNumber'
        */
-      tokenEndOffset: $PropertyDef<'integer', 'nullable', 'single'>;
+      lineNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenId'
+       *   display name: 'OntologyVerificationState'
        */
-      tokenId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenLine'
+       *   display name: 'RepositoryAnchorId'
        */
-      tokenLine: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenScope'
+       *   display name: 'ScopeName'
        */
-      tokenScope: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TokenStartOffset'
-       */
-      tokenStartOffset: $PropertyDef<'integer', 'nullable', 'single'>;
+      scopeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface SourceToken extends $ObjectTypeDefinition {
     };
     rid: 'ri.SourceToken';
     status: 'ACTIVE';
-    titleProperty: 'tokenId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SourceToken = {
   type: 'object',
   apiName: 'SourceToken',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tokenId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SourceToken',

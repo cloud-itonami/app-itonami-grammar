@@ -17,30 +17,33 @@ import type {
 
 export namespace DependencyFloor {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'declaredAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'floorId'
     | 'governanceStatus'
     | 'groupId'
     | 'isEnforced'
-    | 'pinnedAt'
+    | 'ontologyVerificationState'
     | 'pinnedSha'
+    | 'rationale'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedProjections: GeneratedProjection.ObjectSet;
+    readonly projections: GeneratedProjection.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +53,27 @@ export namespace DependencyFloor {
     /**
      *   property status: active
      *
+     *   display name: 'DeclaredAt'
+     */
+    readonly declaredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FloorId'
+     *   display name: 'ExecutionMode'
      */
-    readonly floorId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace DependencyFloor {
     /**
      *   property status: active
      *
-     *   display name: 'PinnedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pinnedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PinnedSha'
      */
     readonly pinnedSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Rationale'
+     */
+    readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DependencyFloor';
-  primaryKeyApiName: 'floorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DependencyFloor.ObjectSet;
     props: DependencyFloor.Props;
     linksType: DependencyFloor.Links;
     strictProps: DependencyFloor.StrictProps;
-    requiredProps: 'floorId';
+    requiredProps: 'entityId';
     apiName: 'DependencyFloor';
-    description: 'An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across sibling repositories.';
+    description: 'An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across JVM and nbb runtimes.';
     displayName: 'Dependency Floor';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedProjections: $ObjectMetadata.Link<GeneratedProjection, true>;
+      projections: $ObjectMetadata.Link<GeneratedProjection, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'floorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +194,27 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeclaredAt'
+       */
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FloorId'
+       *   display name: 'ExecutionMode'
        */
-      floorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PinnedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PinnedSha'
        */
       pinnedSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Rationale'
+       */
+      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
     };
     rid: 'ri.DependencyFloor';
     status: 'ACTIVE';
-    titleProperty: 'floorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const DependencyFloor = {
   type: 'object',
   apiName: 'DependencyFloor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'floorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DependencyFloor',

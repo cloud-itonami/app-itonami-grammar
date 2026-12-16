@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-grammar under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objGrammarRule = defineObject({
   apiName: "GrammarRule",
   displayName: "Grammar Rule",
   pluralDisplayName: "Grammar Rules",
-  description: "A single syntactic rule within the guest grammar EDN catalog that defines admissible source surface for the Kotoba safe-subset.",
-  primaryKeyPropertyApiName: "ruleId",
-  titlePropertyApiName: "ruleId",
+  description: "A single production rule within the Kotoba guest grammar gate, defining the admissible source surface for a syntactic construct.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ruleId: str(),
+    entityId: str(),
     ruleName: str(),
-    ruleCategory: str(),
+    ruleBody: str(),
+    tier: str(),
     isAdmissible: bool(),
-    lastModified: ts(),
-    mutationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastMutatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +155,24 @@ export const objSourceToken = defineObject({
   apiName: "SourceToken",
   displayName: "Source Token",
   pluralDisplayName: "Source Tokens",
-  description: "A token produced by the portable source tokenizer (kotoba.grammar.highlight) representing a lexical unit of Kotoba source.",
-  primaryKeyPropertyApiName: "tokenId",
-  titlePropertyApiName: "tokenId",
+  description: "A lexical token produced by the portable source tokenizer, representing a single syntactic unit in Kotoba source.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    tokenId: str(),
-    tokenScope: str(),
+    entityId: str(),
     tokenText: str(),
-    tokenStartOffset: int(),
-    tokenEndOffset: int(),
-    tokenLine: int(),
-    ruleId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    scopeName: str(),
+    lineNumber: int(),
+    columnOffset: int(),
+    isKeyword: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,47 +182,24 @@ export const objGeneratedProjection = defineObject({
   apiName: "GeneratedProjection",
   displayName: "Generated Projection",
   pluralDisplayName: "Generated Projections",
-  description: "A machine-generated artifact derived from the grammar EDN catalog — embedded CLJC, TextMate grammar JSON, or VS Code theme.",
-  primaryKeyPropertyApiName: "projectionId",
-  titlePropertyApiName: "projectionId",
+  description: "A machine-generated artifact derived from the grammar gate, such as embedded CLJC, TextMate grammar JSON, or VS Code theme files.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    projectionId: str(),
-    projectionType: str(),
+    entityId: str(),
+    projectionKind: str(),
     outputPath: str(),
-    generatorTool: str(),
     isEditable: bool(),
     generatedAt: ts(),
-    ruleId: str(),
-    floorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMutationTest = defineObject({
-  apiName: "MutationTest",
-  displayName: "Mutation Test",
-  pluralDisplayName: "Mutation Tests",
-  description: "A mutation testing entry that verifies the grammar gate rejects inadmissible source by mutating a valid grammar and checking for test failures.",
-  primaryKeyPropertyApiName: "mutationId",
-  titlePropertyApiName: "mutationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    mutationId: str(),
-    mutationDescription: str(),
-    targetRuleId: str(),
-    expectedOutcome: str(),
-    isVerified: bool(),
-    verifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +209,24 @@ export const objEditorExtension = defineObject({
   apiName: "EditorExtension",
   displayName: "Editor Extension",
   pluralDisplayName: "Editor Extensions",
-  description: "A VS Code extension artifact that surfaces the Kotoba grammar to editors via syntax highlighting, themes, and language configuration.",
-  primaryKeyPropertyApiName: "extensionId",
-  titlePropertyApiName: "extensionId",
+  description: "A VS Code extension artifact that consumes generated projections to provide syntax highlighting and language support.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     extensionId: str(),
-    extensionName: str(),
-    extensionVersion: str(),
-    supportsDarkTheme: bool(),
-    supportsLightTheme: bool(),
-    lastPublished: ts(),
-    projectionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    version: str(),
+    isActive: bool(),
+    publishedAt: ts(),
+    supportedLanguages: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,28 +236,58 @@ export const objDependencyFloor = defineObject({
   apiName: "DependencyFloor",
   displayName: "Dependency Floor",
   pluralDisplayName: "Dependency Floors",
-  description: "An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across sibling repositories.",
-  primaryKeyPropertyApiName: "floorId",
-  titlePropertyApiName: "floorId",
+  description: "An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across JVM and nbb runtimes.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    floorId: str(),
+    entityId: str(),
     groupId: str(),
-    artifactId: str(),
     pinnedSha: str(),
     isEnforced: bool(),
-    pinnedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    declaredAt: ts(),
+    rationale: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGrammarRuleHasToken = defineLink({
-  apiName: "grammarRuleHasToken",
+export const objMutationTest = defineObject({
+  apiName: "MutationTest",
+  displayName: "Mutation Test",
+  pluralDisplayName: "Mutation Tests",
+  description: "A test case that mutates a grammar rule and verifies that the mutation is either caught or correctly propagated, ensuring grammar integrity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    mutationKind: str(),
+    isDetected: bool(),
+    verificationDigest: str(),
+    ranAt: ts(),
+    passCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkGrammarRuleSourceTokens = defineLink({
+  apiName: "grammarRuleSourceTokens",
   one: {
     object: objGrammarRule,
     metadata: {
@@ -248,17 +306,17 @@ export const linkGrammarRuleHasToken = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ruleId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkGrammarRuleDrivesProjection = defineLink({
-  apiName: "grammarRuleDrivesProjection",
+export const linkGrammarRuleProjections = defineLink({
+  apiName: "grammarRuleProjections",
   one: {
     object: objGrammarRule,
     metadata: {
-      apiName: "generatedProjections",
-      displayName: "generatedProjections",
-      pluralDisplayName: "generatedProjections",
+      apiName: "projections",
+      displayName: "projections",
+      pluralDisplayName: "projections",
       visibility: "NORMAL",
     },
   },
@@ -271,34 +329,11 @@ export const linkGrammarRuleDrivesProjection = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ruleId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkMutationTestTargetsRule = defineLink({
-  apiName: "mutationTestTargetsRule",
-  one: {
-    object: objMutationTest,
-    metadata: {
-      apiName: "mutationTests",
-      displayName: "mutationTests",
-      pluralDisplayName: "mutationTests",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGrammarRule,
-    metadata: {
-      apiName: "grammarRule",
-      displayName: "grammarRule",
-      pluralDisplayName: "grammarRule",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "mutationId",
-});
-
-export const linkGeneratedProjectionFeedsExtension = defineLink({
-  apiName: "generatedProjectionFeedsExtension",
+export const linkProjectionEditorExtensions = defineLink({
+  apiName: "projectionEditorExtensions",
   one: {
     object: objGeneratedProjection,
     metadata: {
@@ -311,23 +346,46 @@ export const linkGeneratedProjectionFeedsExtension = defineLink({
   toMany: {
     object: objEditorExtension,
     metadata: {
-      apiName: "generatedProjection",
-      displayName: "generatedProjection",
-      pluralDisplayName: "generatedProjection",
+      apiName: "projection",
+      displayName: "projection",
+      pluralDisplayName: "projection",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "projectionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkDependencyFloorConstrainsProjection = defineLink({
-  apiName: "dependencyFloorConstrainsProjection",
+export const linkGrammarRuleMutationTests = defineLink({
+  apiName: "grammarRuleMutationTests",
+  one: {
+    object: objGrammarRule,
+    metadata: {
+      apiName: "mutationTests",
+      displayName: "mutationTests",
+      pluralDisplayName: "mutationTests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMutationTest,
+    metadata: {
+      apiName: "grammarRule",
+      displayName: "grammarRule",
+      pluralDisplayName: "grammarRule",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDependencyFloorProjections = defineLink({
+  apiName: "dependencyFloorProjections",
   one: {
     object: objDependencyFloor,
     metadata: {
-      apiName: "constrainedProjections",
-      displayName: "constrainedProjections",
-      pluralDisplayName: "constrainedProjections",
+      apiName: "projections",
+      displayName: "projections",
+      pluralDisplayName: "projections",
       visibility: "NORMAL",
     },
   },
@@ -340,20 +398,66 @@ export const linkDependencyFloorConstrainsProjection = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "floorId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kotobaGrammarGateToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kotobaGrammarGateGovernedRecords",
+      displayName: "kotobaGrammarGateGovernedRecords",
+      pluralDisplayName: "kotobaGrammarGateGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGrammarRule,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kotobaGrammarGateToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kotobaGrammarGateDomainItems",
+      displayName: "kotobaGrammarGateDomainItems",
+      pluralDisplayName: "kotobaGrammarGateDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGrammarRule,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionPromoteGrammarRule = defineCreateObjectAction({
   objectType: objGrammarRule,
   apiName: "promote-grammar-rule",
   displayName: "Promote Grammar Rule",
-  description: "Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.",
+  description: "Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.",
   status: "active",
   parameterConfiguration: {
-    ruleId: reqStr(),
+    entityId: reqStr(),
     ruleName: reqStr(),
-    ruleCategory: reqStr(),
-    isAdmissible: reqBool(),
+    ruleBody: reqStr(),
+    tier: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,32 +470,13 @@ export const actionRegenerateProjection = defineCreateObjectAction({
   objectType: objGeneratedProjection,
   apiName: "regenerate-projection",
   displayName: "Regenerate Projection",
-  description: "Triggers re-generation of a machine projection from the current grammar EDN catalog, updating the embedded CLJC, TextMate JSON, or VS Code theme.",
+  description: "Triggers regeneration of a generated projection from the current grammar gate state, updating the source digest and timestamp.",
   status: "active",
   parameterConfiguration: {
-    projectionId: reqStr(),
-    projectionType: reqStr(),
+    entityId: reqStr(),
+    projectionKind: reqStr(),
     outputPath: reqStr(),
-    generatorTool: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyMutation = defineCreateObjectAction({
-  objectType: objMutationTest,
-  apiName: "verify-mutation",
-  displayName: "Verify Mutation",
-  description: "Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.",
-  status: "active",
-  parameterConfiguration: {
-    mutationId: reqStr(),
-    mutationDescription: reqStr(),
-    targetRuleId: reqStr(),
-    expectedOutcome: reqStr(),
+    isEditable: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,13 +489,13 @@ export const actionPublishExtension = defineCreateObjectAction({
   objectType: objEditorExtension,
   apiName: "publish-extension",
   displayName: "Publish Editor Extension",
-  description: "Publishes the VS Code extension with the latest generated syntax and theme artifacts.",
+  description: "Publishes the editor extension to the registry, requiring all linked generated projections to be current.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     extensionId: reqStr(),
-    extensionName: reqStr(),
-    extensionVersion: reqStr(),
-    supportsDarkTheme: reqBool(),
+    version: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +508,32 @@ export const actionPinDependencyFloor = defineCreateObjectAction({
   objectType: objDependencyFloor,
   apiName: "pin-dependency-floor",
   displayName: "Pin Dependency Floor",
-  description: "Establishes or updates an explicit minimum version pin for a transitive dependency to prevent silent version drift.",
+  description: "Declares or updates an explicit dependency floor pin, enforcing deterministic resolution across runtimes.",
   status: "active",
   parameterConfiguration: {
-    floorId: reqStr(),
+    entityId: reqStr(),
     groupId: reqStr(),
-    artifactId: reqStr(),
     pinnedSha: reqStr(),
+    isEnforced: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyMutation = defineCreateObjectAction({
+  objectType: objMutationTest,
+  apiName: "verify-mutation",
+  displayName: "Verify Mutation",
+  description: "Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    mutationKind: reqStr(),
+    isDetected: reqBool(),
+    verificationDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

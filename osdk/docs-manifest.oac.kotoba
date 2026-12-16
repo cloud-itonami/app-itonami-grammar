@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-grammar
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kotobagrammargate.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-grammar")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 11198)
+    (:md/sha256 "b691fd4ca6b2a2a73e61c9e839c9533ddd919cc2f1097bcba38d996ad96f8c8d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "editors/vscode/CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 345)
+    (:md/sha256 "87474fbb8ee7a729de4bea54dd2e57f6da6999cad37af248a627009fd7f2dadd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "editors/vscode/README.md")
+    (:md/role :readme)
+    (:md/bytes 4615)
+    (:md/sha256 "3d79b1191a47f7fbc24ed2a41e7c9a8b1993f1e547b018a8ae1e5761eebad9c1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "editors/vscode/SUPPORT.md")
+    (:md/role :doc)
+    (:md/bytes 256)
+    (:md/sha256 "f91750531fabf82bdd3b4aac4e850920d8be209b8fb06ba6351cc977b0f70dff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1129)
+    (:md/sha256 "637bce6b43411623fa4ba771f6261dfb6a38db43366835ef4d36da016d2cc43d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/syntax/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4423)
+    (:md/sha256 "0224115a93971b2f140e8c68dba1c077ee70d1caeaebba77693a2d54653c7bd2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "linguist/PULL_REQUEST.md")
+    (:md/role :doc)
+    (:md/bytes 3619)
+    (:md/sha256 "d1d0f1534e445bb6a55ad1124afeb37779dfbf287bfc442575c1846fb128f75c"))
+
+)

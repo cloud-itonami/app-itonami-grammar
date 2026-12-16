@@ -14,8 +14,10 @@ export {
   DependencyFloor,
   EditorExtension,
   GeneratedProjection,
+  RepositoryAnchor,
   GrammarRule,
   MutationTest,
+  SekaiShushuDomain,
   SourceToken,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

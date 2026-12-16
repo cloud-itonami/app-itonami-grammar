@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishExtension {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace publishExtension {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,47 +47,41 @@ export namespace publishExtension {
       nullable: false;
       type: 'string';
     };
-    extensionName: {
-      displayName: 'ExtensionName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    extensionVersion: {
-      displayName: 'ExtensionVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastPublished: {
-      displayName: 'LastPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    projectionId: {
-      displayName: 'ProjectionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    supportsDarkTheme: {
-      displayName: 'SupportsDarkTheme';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    supportsLightTheme: {
-      displayName: 'SupportsLightTheme';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    supportedLanguages: {
+      displayName: 'SupportedLanguages';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,43 +95,53 @@ export namespace publishExtension {
       nullable: false;
       type: 'string';
     };
+    version: {
+      displayName: 'Version';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Publishes the VS Code extension with the latest generated syntax and theme artifacts.
+   * Publishes the editor extension to the registry, requiring all linked generated projections to be current.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly extensionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly extensionName: ActionParam.PrimitiveType<'string'>;
-
-    readonly extensionVersion: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastPublished?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly projectionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supportsDarkTheme: ActionParam.PrimitiveType<'boolean'>;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly supportsLightTheme?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly supportedLanguages?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly version: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes the VS Code extension with the latest generated syntax and theme artifacts.
+     * Publishes the editor extension to the registry, requiring all linked generated projections to be current.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishExtension.Params,
@@ -140,30 +156,32 @@ export namespace publishExtension {
 }
 
 /**
- * Publishes the VS Code extension with the latest generated syntax and theme artifacts.
+ * Publishes the editor extension to the registry, requiring all linked generated projections to be current.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} extensionId
- * @param {ActionParam.PrimitiveType<"string">} extensionName
- * @param {ActionParam.PrimitiveType<"string">} extensionVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastPublished]
- * @param {ActionParam.PrimitiveType<"string">} [projectionId]
- * @param {ActionParam.PrimitiveType<"boolean">} supportsDarkTheme
- * @param {ActionParam.PrimitiveType<"boolean">} [supportsLightTheme]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [supportedLanguages]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} version
  */
 export interface publishExtension extends ActionDefinition<publishExtension.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishExtension';
-    description: 'Publishes the VS Code extension with the latest generated syntax and theme artifacts.';
+    description: 'Publishes the editor extension to the registry, requiring all linked generated projections to be current.';
     displayName: 'Publish Editor Extension';
     modifiedEntities: {
       EditorExtension: {

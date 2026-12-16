@@ -17,24 +17,33 @@ import type {
 
 export namespace MutationTest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'expectedOutcome'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'mutationDescription'
-    | 'mutationId'
-    | 'targetRuleId'
+    | 'isDetected'
+    | 'mutationKind'
+    | 'ontologyVerificationState'
+    | 'passCount'
+    | 'ranAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt';
+    | 'verificationDigest';
 
   export interface Links {
-    readonly mutationTests: GrammarRule.ObjectSet;
+    readonly grammarRule: $SingleLinkAccessor<GrammarRule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +59,15 @@ export namespace MutationTest {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedOutcome'
+     *   display name: 'ExecutionMode'
      */
-    readonly expectedOutcome: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +77,39 @@ export namespace MutationTest {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsDetected'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isDetected: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MutationDescription'
+     *   display name: 'MutationKind'
      */
-    readonly mutationDescription: $PropType['string'] | undefined;
+    readonly mutationKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MutationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mutationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetRuleId'
+     *   display name: 'PassCount'
      */
-    readonly targetRuleId: $PropType['string'] | undefined;
+    readonly passCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RanAt'
+     */
+    readonly ranAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +125,9 @@ export namespace MutationTest {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'VerificationDigest'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +149,16 @@ export interface MutationTest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MutationTest';
-  primaryKeyApiName: 'mutationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MutationTest.ObjectSet;
     props: MutationTest.Props;
     linksType: MutationTest.Links;
     strictProps: MutationTest.StrictProps;
-    requiredProps: 'mutationId';
+    requiredProps: 'entityId';
     apiName: 'MutationTest';
-    description: 'A mutation testing entry that verifies the grammar gate rejects inadmissible source by mutating a valid grammar and checking for test failures.';
+    description: 'A test case that mutates a grammar rule and verifies that the mutation is either caught or correctly propagated, ensuring grammar integrity.';
     displayName: 'Mutation Test';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MutationTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mutationTests: $ObjectMetadata.Link<GrammarRule, true>;
+      grammarRule: $ObjectMetadata.Link<GrammarRule, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'mutationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +200,15 @@ export interface MutationTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedOutcome'
+       *   display name: 'ExecutionMode'
        */
-      expectedOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +218,39 @@ export interface MutationTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsDetected'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MutationDescription'
+       *   display name: 'MutationKind'
        */
-      mutationDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      mutationKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MutationId'
+       *   display name: 'OntologyVerificationState'
        */
-      mutationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetRuleId'
+       *   display name: 'PassCount'
        */
-      targetRuleId: $PropertyDef<'string', 'nullable', 'single'>;
+      passCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RanAt'
+       */
+      ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,13 +266,13 @@ export interface MutationTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'VerificationDigest'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MutationTest';
     status: 'ACTIVE';
-    titleProperty: 'mutationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const MutationTest = {
   type: 'object',
   apiName: 'MutationTest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'mutationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MutationTest',
