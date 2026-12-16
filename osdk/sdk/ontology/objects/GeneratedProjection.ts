@@ -19,18 +19,19 @@ import type {
 
 export namespace GeneratedProjection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'floorId'
     | 'generatedAt'
-    | 'generatorTool'
     | 'governanceStatus'
     | 'isEditable'
+    | 'ontologyVerificationState'
     | 'outputPath'
-    | 'projectionId'
-    | 'projectionType'
-    | 'ruleId'
+    | 'projectionKind'
+    | 'repositoryAnchorId'
+    | 'sourceDigest'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -41,6 +42,12 @@ export namespace GeneratedProjection {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,27 +63,21 @@ export namespace GeneratedProjection {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FloorId'
-     */
-    readonly floorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GeneratorTool'
-     */
-    readonly generatorTool: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,27 +93,33 @@ export namespace GeneratedProjection {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OutputPath'
      */
     readonly outputPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectionId'
+     *   display name: 'ProjectionKind'
      */
-    readonly projectionId: $PropType['string'];
+    readonly projectionKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectionType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly projectionType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'SourceDigest'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly sourceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +153,16 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GeneratedProjection';
-  primaryKeyApiName: 'projectionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GeneratedProjection.ObjectSet;
     props: GeneratedProjection.Props;
     linksType: GeneratedProjection.Links;
     strictProps: GeneratedProjection.StrictProps;
-    requiredProps: 'projectionId';
+    requiredProps: 'entityId';
     apiName: 'GeneratedProjection';
-    description: 'A machine-generated artifact derived from the grammar EDN catalog — embedded CLJC, TextMate grammar JSON, or VS Code theme.';
+    description: 'A machine-generated artifact derived from the grammar gate, such as embedded CLJC, TextMate grammar JSON, or VS Code theme files.';
     displayName: 'Generated Projection';
     icon: {
       type: 'blueprint';
@@ -164,10 +171,10 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       dependencyFloor: $ObjectMetadata.Link<DependencyFloor, false>;
@@ -175,9 +182,15 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
       grammarRule: $ObjectMetadata.Link<GrammarRule, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'projectionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,27 +206,21 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FloorId'
-       */
-      floorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GeneratorTool'
-       */
-      generatorTool: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,27 +236,33 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OutputPath'
        */
       outputPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectionId'
+       *   display name: 'ProjectionKind'
        */
-      projectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      projectionKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectionType'
+       *   display name: 'RepositoryAnchorId'
        */
-      projectionType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'SourceDigest'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +278,7 @@ export interface GeneratedProjection extends $ObjectTypeDefinition {
     };
     rid: 'ri.GeneratedProjection';
     status: 'ACTIVE';
-    titleProperty: 'projectionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +288,7 @@ export const GeneratedProjection = {
   type: 'object',
   apiName: 'GeneratedProjection',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'projectionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GeneratedProjection',

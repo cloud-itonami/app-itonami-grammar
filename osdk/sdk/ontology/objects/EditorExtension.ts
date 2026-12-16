@@ -17,25 +17,33 @@ import type {
 
 export namespace EditorExtension {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'extensionId'
-    | 'extensionName'
-    | 'extensionVersion'
     | 'governanceStatus'
-    | 'lastPublished'
-    | 'projectionId'
-    | 'supportsDarkTheme'
-    | 'supportsLightTheme'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'supportedLanguages'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'version';
 
   export interface Links {
-    readonly generatedProjection: $SingleLinkAccessor<GeneratedProjection>;
+    readonly projection: $SingleLinkAccessor<GeneratedProjection>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +59,12 @@ export namespace EditorExtension {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -59,19 +73,7 @@ export namespace EditorExtension {
      *
      *   display name: 'ExtensionId'
      */
-    readonly extensionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExtensionName'
-     */
-    readonly extensionName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExtensionVersion'
-     */
-    readonly extensionVersion: $PropType['string'] | undefined;
+    readonly extensionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +83,33 @@ export namespace EditorExtension {
     /**
      *   property status: active
      *
-     *   display name: 'LastPublished'
+     *   display name: 'IsActive'
      */
-    readonly lastPublished: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly projectionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportsDarkTheme'
+     *   display name: 'PublishedAt'
      */
-    readonly supportsDarkTheme: $PropType['boolean'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportsLightTheme'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supportsLightTheme: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupportedLanguages'
+     */
+    readonly supportedLanguages: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +122,12 @@ export namespace EditorExtension {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Version'
+     */
+    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +149,16 @@ export interface EditorExtension extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EditorExtension';
-  primaryKeyApiName: 'extensionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EditorExtension.ObjectSet;
     props: EditorExtension.Props;
     linksType: EditorExtension.Links;
     strictProps: EditorExtension.StrictProps;
-    requiredProps: 'extensionId';
+    requiredProps: 'entityId';
     apiName: 'EditorExtension';
-    description: 'A VS Code extension artifact that surfaces the Kotoba grammar to editors via syntax highlighting, themes, and language configuration.';
+    description: 'A VS Code extension artifact that consumes generated projections to provide syntax highlighting and language support.';
     displayName: 'Editor Extension';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface EditorExtension extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedProjection: $ObjectMetadata.Link<GeneratedProjection, false>;
+      projection: $ObjectMetadata.Link<GeneratedProjection, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'extensionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +200,12 @@ export interface EditorExtension extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -188,19 +214,7 @@ export interface EditorExtension extends $ObjectTypeDefinition {
        *
        *   display name: 'ExtensionId'
        */
-      extensionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExtensionName'
-       */
-      extensionName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExtensionVersion'
-       */
-      extensionVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      extensionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +224,33 @@ export interface EditorExtension extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastPublished'
+       *   display name: 'IsActive'
        */
-      lastPublished: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectionId'
+       *   display name: 'OntologyVerificationState'
        */
-      projectionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportsDarkTheme'
+       *   display name: 'PublishedAt'
        */
-      supportsDarkTheme: $PropertyDef<'boolean', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportsLightTheme'
+       *   display name: 'RepositoryAnchorId'
        */
-      supportsLightTheme: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupportedLanguages'
+       */
+      supportedLanguages: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,10 +263,16 @@ export interface EditorExtension extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Version'
+       */
+      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.EditorExtension';
     status: 'ACTIVE';
-    titleProperty: 'extensionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const EditorExtension = {
   type: 'object',
   apiName: 'EditorExtension',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'extensionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EditorExtension',

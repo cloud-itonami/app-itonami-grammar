@@ -2,7 +2,7 @@
   "actionTypes": {
     "pin-dependency-floor": {
       "apiName": "pin-dependency-floor",
-      "description": "Establishes or updates an explicit minimum version pin for a transitive dependency to prevent silent version drift.",
+      "description": "Declares or updates an explicit dependency floor pin, enforcing deterministic resolution across runtimes.",
       "displayName": "Pin Dependency Floor",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,12 +29,30 @@
           "required": true,
           "typeClasses": []
         },
+        "declaredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeclaredAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -64,15 +82,6 @@
               }
             }
           }
-        },
-        "floorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FloorId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -124,15 +133,15 @@
           },
           "description": "",
           "displayName": "IsEnforced",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "pinnedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PinnedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -143,6 +152,24 @@
           "description": "",
           "displayName": "PinnedSha",
           "required": true,
+          "typeClasses": []
+        },
+        "rationale": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Rationale",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "promote-grammar-rule": {
       "apiName": "promote-grammar-rule",
-      "description": "Marks a grammar rule as admissible within the safe-subset, enabling it to be included in the guest grammar gate.",
+      "description": "Promotes a grammar rule from draft status to the admissible safe-subset surface, requiring all linked mutation tests to pass.",
       "displayName": "Promote Grammar Rule",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -264,42 +309,42 @@
           },
           "description": "",
           "displayName": "IsAdmissible",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "lastModified": {
+        "lastMutatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "LastMutatedAt",
           "required": false,
           "typeClasses": []
         },
-        "mutationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MutationId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "ruleCategory": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleCategory",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "ruleId": {
+        "ruleBody": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleId",
+          "displayName": "RuleBody",
           "required": true,
           "typeClasses": []
         },
@@ -309,6 +354,15 @@
           },
           "description": "",
           "displayName": "RuleName",
+          "required": true,
+          "typeClasses": []
+        },
+        "tier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Tier",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "publish-extension": {
       "apiName": "publish-extension",
-      "description": "Publishes the VS Code extension with the latest generated syntax and theme artifacts.",
+      "description": "Publishes the editor extension to the registry, requiring all linked generated projections to be current.",
       "displayName": "Publish Editor Extension",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,6 +423,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -399,24 +471,6 @@
           "required": true,
           "typeClasses": []
         },
-        "extensionName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExtensionName",
-          "required": true,
-          "typeClasses": []
-        },
-        "extensionVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExtensionVersion",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -452,39 +506,48 @@
             }
           }
         },
-        "lastPublished": {
+        "isActive": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastPublished",
-          "required": false,
+          "displayName": "IsActive",
+          "required": true,
           "typeClasses": []
         },
-        "projectionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProjectionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "supportsDarkTheme": {
+        "publishedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SupportsDarkTheme",
-          "required": true,
+          "displayName": "PublishedAt",
+          "required": false,
           "typeClasses": []
         },
-        "supportsLightTheme": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SupportsLightTheme",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supportedLanguages": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupportedLanguages",
           "required": false,
           "typeClasses": []
         },
@@ -505,6 +568,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-extension",
@@ -512,7 +584,7 @@
     },
     "regenerate-projection": {
       "apiName": "regenerate-projection",
-      "description": "Triggers re-generation of a machine projection from the current grammar EDN catalog, updating the embedded CLJC, TextMate JSON, or VS Code theme.",
+      "description": "Triggers regeneration of a generated projection from the current grammar gate state, updating the source digest and timestamp.",
       "displayName": "Regenerate Projection",
       "operations": [
         {
@@ -521,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -536,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -566,15 +656,6 @@
             }
           }
         },
-        "floorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FloorId",
-          "required": false,
-          "typeClasses": []
-        },
         "generatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -582,15 +663,6 @@
           "description": "",
           "displayName": "GeneratedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "generatorTool": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeneratorTool",
-          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -634,6 +706,15 @@
           },
           "description": "",
           "displayName": "IsEditable",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -646,30 +727,30 @@
           "required": true,
           "typeClasses": []
         },
-        "projectionId": {
+        "projectionKind": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProjectionId",
+          "displayName": "ProjectionKind",
           "required": true,
           "typeClasses": []
         },
-        "projectionType": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProjectionType",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "ruleId": {
+        "sourceDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleId",
+          "displayName": "SourceDigest",
           "required": false,
           "typeClasses": []
         },
@@ -697,7 +778,7 @@
     },
     "verify-mutation": {
       "apiName": "verify-mutation",
-      "description": "Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.",
+      "description": "Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.",
       "displayName": "Verify Mutation",
       "operations": [
         {
@@ -706,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -721,6 +811,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -750,15 +849,6 @@
               }
             }
           }
-        },
-        "expectedOutcome": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExpectedOutcome",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -795,40 +885,58 @@
             }
           }
         },
-        "isVerified": {
+        "isDetected": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsDetected",
+          "required": true,
+          "typeClasses": []
+        },
+        "mutationKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MutationKind",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "mutationDescription": {
+        "passCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "MutationDescription",
-          "required": true,
+          "displayName": "PassCount",
+          "required": false,
           "typeClasses": []
         },
-        "mutationId": {
+        "ranAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "MutationId",
-          "required": true,
+          "displayName": "RanAt",
+          "required": false,
           "typeClasses": []
         },
-        "targetRuleId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetRuleId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -849,13 +957,13 @@
           "required": true,
           "typeClasses": []
         },
-        "verifiedAt": {
+        "verificationDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VerifiedAt",
-          "required": false,
+          "displayName": "VerificationDigest",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -865,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-grammar under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DependencyFloor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,10 +1084,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedProjections",
+          "apiName": "projections",
           "cardinality": "MANY",
-          "displayName": "constrainedProjections",
-          "linkTypeRid": "ri.DependencyFloor.dependency-floor-constrains-projection.GeneratedProjection",
+          "displayName": "projections",
+          "linkTypeRid": "ri.DependencyFloor.dependency-floor-projections.GeneratedProjection",
           "objectTypeApiName": "GeneratedProjection",
           "status": "ACTIVE"
         }
@@ -996,7 +1096,7 @@
         "aliases": [],
         "apiName": "DependencyFloor",
         "datasources": [],
-        "description": "An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across sibling repositories.",
+        "description": "An explicit minimum version pin for a transitive dependency, ensuring deterministic resolution across JVM and nbb runtimes.",
         "displayName": "Dependency Floor",
         "icon": {
           "color": "#2D72D2",
@@ -1004,14 +1104,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "floorId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.DependencyFloor.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DependencyFloor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1030,6 +1130,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "declaredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeclaredAt",
+            "rid": "ri.DependencyFloor.declaredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1042,24 +1154,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.DependencyFloor.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.DependencyFloor.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "floorId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FloorId",
-            "rid": "ri.DependencyFloor.floorId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.DependencyFloor.executionMode",
             "status": {
               "type": "active"
             },
@@ -1102,12 +1214,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pinnedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PinnedAt",
-            "rid": "ri.DependencyFloor.pinnedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DependencyFloor.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1120,6 +1232,30 @@
             },
             "displayName": "PinnedSha",
             "rid": "ri.DependencyFloor.pinnedSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rationale": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Rationale",
+            "rid": "ri.DependencyFloor.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DependencyFloor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1153,14 +1289,14 @@
         },
         "rid": "ri.DependencyFloor",
         "status": "ACTIVE",
-        "titleProperty": "floorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EditorExtension": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,11 +1305,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatedProjection",
+          "apiName": "projection",
           "cardinality": "ONE",
-          "displayName": "generatedProjection",
-          "foreignKeyPropertyApiName": "projectionId",
-          "linkTypeRid": "ri.GeneratedProjection.generated-projection-feeds-extension.EditorExtension",
+          "displayName": "projection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GeneratedProjection.projection-editor-extensions.EditorExtension",
           "objectTypeApiName": "GeneratedProjection",
           "status": "ACTIVE"
         }
@@ -1182,7 +1318,7 @@
         "aliases": [],
         "apiName": "EditorExtension",
         "datasources": [],
-        "description": "A VS Code extension artifact that surfaces the Kotoba grammar to editors via syntax highlighting, themes, and language configuration.",
+        "description": "A VS Code extension artifact that consumes generated projections to provide syntax highlighting and language support.",
         "displayName": "Editor Extension",
         "icon": {
           "color": "#2D72D2",
@@ -1190,8 +1326,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "extensionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EditorExtension.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1210,6 +1358,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EditorExtension.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EditorExtension.entityId",
             "status": {
               "type": "active"
             },
@@ -1240,30 +1400,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "extensionName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExtensionName",
-            "rid": "ri.EditorExtension.extensionName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "extensionVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExtensionVersion",
-            "rid": "ri.EditorExtension.extensionVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1276,48 +1412,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastPublished": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastPublished",
-            "rid": "ri.EditorExtension.lastPublished",
+            "displayName": "IsActive",
+            "rid": "ri.EditorExtension.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProjectionId",
-            "rid": "ri.EditorExtension.projectionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EditorExtension.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supportsDarkTheme": {
+          "publishedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "SupportsDarkTheme",
-            "rid": "ri.EditorExtension.supportsDarkTheme",
+            "displayName": "PublishedAt",
+            "rid": "ri.EditorExtension.publishedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supportsLightTheme": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SupportsLightTheme",
-            "rid": "ri.EditorExtension.supportsLightTheme",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EditorExtension.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supportedLanguages": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupportedLanguages",
+            "rid": "ri.EditorExtension.supportedLanguages",
             "status": {
               "type": "active"
             },
@@ -1347,18 +1495,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Version",
+            "rid": "ri.EditorExtension.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EditorExtension",
         "status": "ACTIVE",
-        "titleProperty": "extensionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GeneratedProjection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1370,8 +1530,8 @@
           "apiName": "grammarRule",
           "cardinality": "ONE",
           "displayName": "grammarRule",
-          "foreignKeyPropertyApiName": "ruleId",
-          "linkTypeRid": "ri.GrammarRule.grammar-rule-drives-projection.GeneratedProjection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-projections.GeneratedProjection",
           "objectTypeApiName": "GrammarRule",
           "status": "ACTIVE"
         },
@@ -1379,7 +1539,7 @@
           "apiName": "editorExtensions",
           "cardinality": "MANY",
           "displayName": "editorExtensions",
-          "linkTypeRid": "ri.GeneratedProjection.generated-projection-feeds-extension.EditorExtension",
+          "linkTypeRid": "ri.GeneratedProjection.projection-editor-extensions.EditorExtension",
           "objectTypeApiName": "EditorExtension",
           "status": "ACTIVE"
         },
@@ -1387,8 +1547,8 @@
           "apiName": "dependencyFloor",
           "cardinality": "ONE",
           "displayName": "dependencyFloor",
-          "foreignKeyPropertyApiName": "floorId",
-          "linkTypeRid": "ri.DependencyFloor.dependency-floor-constrains-projection.GeneratedProjection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DependencyFloor.dependency-floor-projections.GeneratedProjection",
           "objectTypeApiName": "DependencyFloor",
           "status": "ACTIVE"
         }
@@ -1397,7 +1557,7 @@
         "aliases": [],
         "apiName": "GeneratedProjection",
         "datasources": [],
-        "description": "A machine-generated artifact derived from the grammar EDN catalog — embedded CLJC, TextMate grammar JSON, or VS Code theme.",
+        "description": "A machine-generated artifact derived from the grammar gate, such as embedded CLJC, TextMate grammar JSON, or VS Code theme files.",
         "displayName": "Generated Projection",
         "icon": {
           "color": "#2D72D2",
@@ -1405,8 +1565,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "projectionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeneratedProjection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1431,6 +1603,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GeneratedProjection.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1443,36 +1627,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "floorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FloorId",
-            "rid": "ri.GeneratedProjection.floorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "generatedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "GeneratedAt",
             "rid": "ri.GeneratedProjection.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generatorTool": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GeneratorTool",
-            "rid": "ri.GeneratedProjection.generatorTool",
             "status": {
               "type": "active"
             },
@@ -1503,6 +1663,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeneratedProjection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outputPath": {
             "dataType": {
               "type": "string"
@@ -1515,36 +1687,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectionId": {
+          "projectionKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProjectionId",
-            "rid": "ri.GeneratedProjection.projectionId",
+            "displayName": "ProjectionKind",
+            "rid": "ri.GeneratedProjection.projectionKind",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectionType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProjectionType",
-            "rid": "ri.GeneratedProjection.projectionType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeneratedProjection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "sourceDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.GeneratedProjection.ruleId",
+            "displayName": "SourceDigest",
+            "rid": "ri.GeneratedProjection.sourceDigest",
             "status": {
               "type": "active"
             },
@@ -1578,14 +1750,14 @@
         },
         "rid": "ri.GeneratedProjection",
         "status": "ACTIVE",
-        "titleProperty": "projectionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GrammarRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1597,25 +1769,42 @@
           "apiName": "sourceTokens",
           "cardinality": "MANY",
           "displayName": "sourceTokens",
-          "linkTypeRid": "ri.GrammarRule.grammar-rule-has-token.SourceToken",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-source-tokens.SourceToken",
           "objectTypeApiName": "SourceToken",
           "status": "ACTIVE"
         },
         {
-          "apiName": "generatedProjections",
+          "apiName": "projections",
           "cardinality": "MANY",
-          "displayName": "generatedProjections",
-          "linkTypeRid": "ri.GrammarRule.grammar-rule-drives-projection.GeneratedProjection",
+          "displayName": "projections",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-projections.GeneratedProjection",
           "objectTypeApiName": "GeneratedProjection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "grammarRule",
-          "cardinality": "ONE",
-          "displayName": "grammarRule",
-          "foreignKeyPropertyApiName": "mutationId",
-          "linkTypeRid": "ri.MutationTest.mutation-test-targets-rule.GrammarRule",
+          "apiName": "mutationTests",
+          "cardinality": "MANY",
+          "displayName": "mutationTests",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-mutation-tests.MutationTest",
           "objectTypeApiName": "MutationTest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-grammar-gate-to-repository-anchor.GrammarRule",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-grammar-gate-to-canonical-parent.GrammarRule",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1623,7 +1812,7 @@
         "aliases": [],
         "apiName": "GrammarRule",
         "datasources": [],
-        "description": "A single syntactic rule within the guest grammar EDN catalog that defines admissible source surface for the Kotoba safe-subset.",
+        "description": "A single production rule within the Kotoba guest grammar gate, defining the admissible source surface for a syntactic construct.",
         "displayName": "Grammar Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1631,8 +1820,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ruleId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrammarRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1651,6 +1852,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GrammarRule.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GrammarRule.entityId",
             "status": {
               "type": "active"
             },
@@ -1693,48 +1906,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "lastMutatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.GrammarRule.lastModified",
+            "displayName": "LastMutatedAt",
+            "rid": "ri.GrammarRule.lastMutatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mutationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MutationId",
-            "rid": "ri.GrammarRule.mutationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrammarRule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleCategory": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleCategory",
-            "rid": "ri.GrammarRule.ruleCategory",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrammarRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "ruleBody": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.GrammarRule.ruleId",
+            "displayName": "RuleBody",
+            "rid": "ri.GrammarRule.ruleBody",
             "status": {
               "type": "active"
             },
@@ -1747,6 +1960,18 @@
             },
             "displayName": "RuleName",
             "rid": "ri.GrammarRule.ruleName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Tier",
+            "rid": "ri.GrammarRule.tier",
             "status": {
               "type": "active"
             },
@@ -1780,14 +2005,14 @@
         },
         "rid": "ri.GrammarRule",
         "status": "ACTIVE",
-        "titleProperty": "ruleId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MutationTest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,10 +2021,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "mutationTests",
-          "cardinality": "MANY",
-          "displayName": "mutationTests",
-          "linkTypeRid": "ri.MutationTest.mutation-test-targets-rule.GrammarRule",
+          "apiName": "grammarRule",
+          "cardinality": "ONE",
+          "displayName": "grammarRule",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-mutation-tests.MutationTest",
           "objectTypeApiName": "GrammarRule",
           "status": "ACTIVE"
         }
@@ -1808,7 +2034,7 @@
         "aliases": [],
         "apiName": "MutationTest",
         "datasources": [],
-        "description": "A mutation testing entry that verifies the grammar gate rejects inadmissible source by mutating a valid grammar and checking for test failures.",
+        "description": "A test case that mutates a grammar rule and verifies that the mutation is either caught or correctly propagated, ensuring grammar integrity.",
         "displayName": "Mutation Test",
         "icon": {
           "color": "#2D72D2",
@@ -1816,8 +2042,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "mutationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MutationTest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1842,24 +2080,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MutationTest.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.MutationTest.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expectedOutcome": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExpectedOutcome",
-            "rid": "ri.MutationTest.expectedOutcome",
+            "displayName": "ExecutionMode",
+            "rid": "ri.MutationTest.executionMode",
             "status": {
               "type": "active"
             },
@@ -1878,48 +2116,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isDetected": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.MutationTest.isVerified",
+            "displayName": "IsDetected",
+            "rid": "ri.MutationTest.isDetected",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mutationDescription": {
+          "mutationKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MutationDescription",
-            "rid": "ri.MutationTest.mutationDescription",
+            "displayName": "MutationKind",
+            "rid": "ri.MutationTest.mutationKind",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mutationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MutationId",
-            "rid": "ri.MutationTest.mutationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MutationTest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetRuleId": {
+          "passCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PassCount",
+            "rid": "ri.MutationTest.passCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ranAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RanAt",
+            "rid": "ri.MutationTest.ranAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetRuleId",
-            "rid": "ri.MutationTest.targetRuleId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MutationTest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1950,12 +2212,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedAt": {
+          "verificationDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.MutationTest.verifiedAt",
+            "displayName": "VerificationDigest",
+            "rid": "ri.MutationTest.verificationDigest",
             "status": {
               "type": "active"
             },
@@ -1965,14 +2227,14 @@
         },
         "rid": "ri.MutationTest",
         "status": "ACTIVE",
-        "titleProperty": "mutationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SourceToken": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1984,8 +2246,8 @@
           "apiName": "grammarRule",
           "cardinality": "ONE",
           "displayName": "grammarRule",
-          "foreignKeyPropertyApiName": "ruleId",
-          "linkTypeRid": "ri.GrammarRule.grammar-rule-has-token.SourceToken",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GrammarRule.grammar-rule-source-tokens.SourceToken",
           "objectTypeApiName": "GrammarRule",
           "status": "ACTIVE"
         }
@@ -1994,7 +2256,7 @@
         "aliases": [],
         "apiName": "SourceToken",
         "datasources": [],
-        "description": "A token produced by the portable source tokenizer (kotoba.grammar.highlight) representing a lexical unit of Kotoba source.",
+        "description": "A lexical token produced by the portable source tokenizer, representing a single syntactic unit in Kotoba source.",
         "displayName": "Source Token",
         "icon": {
           "color": "#2D72D2",
@@ -2002,8 +2264,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tokenId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceToken.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "columnOffset": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ColumnOffset",
+            "rid": "ri.SourceToken.columnOffset",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2022,6 +2308,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SourceToken.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SourceToken.entityId",
             "status": {
               "type": "active"
             },
@@ -2052,72 +2350,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "isKeyword": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RuleId",
-            "rid": "ri.SourceToken.ruleId",
+            "displayName": "IsKeyword",
+            "rid": "ri.SourceToken.isKeyword",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenEndOffset": {
+          "lineNumber": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TokenEndOffset",
-            "rid": "ri.SourceToken.tokenEndOffset",
+            "displayName": "LineNumber",
+            "rid": "ri.SourceToken.lineNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenId",
-            "rid": "ri.SourceToken.tokenId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceToken.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenLine": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TokenLine",
-            "rid": "ri.SourceToken.tokenLine",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tokenScope": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenScope",
-            "rid": "ri.SourceToken.tokenScope",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceToken.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenStartOffset": {
+          "scopeName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TokenStartOffset",
-            "rid": "ri.SourceToken.tokenStartOffset",
+            "displayName": "ScopeName",
+            "rid": "ri.SourceToken.scopeName",
             "status": {
               "type": "active"
             },
@@ -2163,57 +2449,179 @@
         },
         "rid": "ri.SourceToken",
         "status": "ACTIVE",
-        "titleProperty": "tokenId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaGrammarGateGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kotobaGrammarGateGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-grammar-gate-to-repository-anchor.GrammarRule",
+          "objectTypeApiName": "GrammarRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaGrammarGateDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kotobaGrammarGateDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-grammar-gate-to-canonical-parent.GrammarRule",
+          "objectTypeApiName": "GrammarRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGrammar",
-    "description": "Ontology for the Kotoba safe-subset grammar gate — the admissible source surface, its tokenization, generated projections, and mutation-verification tooling.",
-    "displayName": "Kotoba Grammar Gate",
+    "description": "Governed ontology for the Kotoba safe-subset grammar gate, tracking grammar rules, source tokens, generated projections, editor extensions, dependency floors, and mutation tests that collectively enfo",
+    "displayName": "Kotoba Grammar Gate Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-grammar-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

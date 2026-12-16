@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyMutation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +29,14 @@ export namespace verifyMutation {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    expectedOutcome: {
-      displayName: 'ExpectedOutcome';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,28 +47,40 @@ export namespace verifyMutation {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    isDetected: {
+      displayName: 'IsDetected';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    mutationDescription: {
-      displayName: 'MutationDescription';
+    mutationKind: {
+      displayName: 'MutationKind';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    mutationId: {
-      displayName: 'MutationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    targetRuleId: {
-      displayName: 'TargetRuleId';
+    passCount: {
+      displayName: 'PassCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    ranAt: {
+      displayName: 'RanAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,47 +95,53 @@ export namespace verifyMutation {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
+    verificationDigest: {
+      displayName: 'VerificationDigest';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.
+   * Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedOutcome: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDetected: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly mutationDescription: ActionParam.PrimitiveType<'string'>;
+    readonly mutationKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly mutationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetRuleId: ActionParam.PrimitiveType<'string'>;
+    readonly passCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly ranAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly verificationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.
+     * Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyMutation.Params,
@@ -132,29 +156,32 @@ export namespace verifyMutation {
 }
 
 /**
- * Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.
+ * Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} expectedOutcome
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} mutationDescription
- * @param {ActionParam.PrimitiveType<"string">} mutationId
- * @param {ActionParam.PrimitiveType<"string">} targetRuleId
+ * @param {ActionParam.PrimitiveType<"boolean">} isDetected
+ * @param {ActionParam.PrimitiveType<"string">} mutationKind
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [passCount]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ranAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} verificationDigest
  */
 export interface verifyMutation extends ActionDefinition<verifyMutation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyMutation';
-    description: 'Runs the mutation test suite against the grammar gate to confirm that the mutation is correctly rejected or accepted.';
+    description: 'Executes a mutation test against the grammar gate and records whether the mutation was detected or propagated.';
     displayName: 'Verify Mutation';
     modifiedEntities: {
       MutationTest: {
